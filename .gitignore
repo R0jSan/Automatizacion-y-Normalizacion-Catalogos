@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Archivos temporales de Excel
+~$*.xlsx
+~$*.xls
+
+# Archivos de bloqueo de LibreOffice Calc
+.~lock.*#
+
+# Archivos temporales de Google Drive / Sheets en escritorio
+*.gdoc
+*.gsheet
+desktop.ini
+
