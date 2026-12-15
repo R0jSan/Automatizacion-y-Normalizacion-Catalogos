@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import unicodedata as ucd
-import reglas as rg
+import src.reglas as rg
 
 
 #  Para estandarizar textos
@@ -53,7 +53,7 @@ def normalizar_codigo(serie: pd.Series):
     return serie_limpia
 
 
-def normalización(df: pd.DataFrame):
+def normalizar(df: pd.DataFrame):
 
     # Creo copia y guardo la referencia de la fila de origen
     df_normalizado = df.copy()

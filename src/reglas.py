@@ -1,3 +1,4 @@
+# Diccionario para normalizar la columna "categoria" en la tabla
 DICC_CATEGORIAS = {
     "accesorios" : "Accesorios",
     "accesorio" : "Accesorios",
@@ -11,6 +12,7 @@ DICC_CATEGORIAS = {
     "tableros electricos" : "Tableros Eléctricos"
 }
 
+# Diccionario para normalizar la columna "marca" en la tabla
 DICC_MARCAS = {
     "a.b.b." : "A.B.B.",
     "abb" : "A.B.B.",
@@ -25,6 +27,7 @@ DICC_MARCAS = {
     "zoloda" : "Zoloda"
 }
 
+# Diccionario para normalizar la columna "modelo" en la tabla
 DICC_MODELOS = {
     "estandar oem" : "Estándar OEM",
     "heavy duty" : "Heavy Duty",
@@ -33,6 +36,7 @@ DICC_MODELOS = {
     "serie estanca" : "Serie Estanca"
 }
 
+# Diccionario para normalizar la columna "material" en la tabla
 DICC_MATERIALES = {
     "acero forjado" : "Acero Forjado",
     "acero inoxidable 304" : "Acero Inoxidable 304",
@@ -43,6 +47,7 @@ DICC_MATERIALES = {
     "zamak" : "Zamak"
 }
 
+# Diccionario para normalizar la columna "grado_ip" en la tabla
 DICC_GRADOS_IP = {
     "ip54" : "IP54",
     "ip65" : "IP65",
@@ -50,6 +55,7 @@ DICC_GRADOS_IP = {
     "ip40" : "IP40",
 }
 
+# Diccionario para normalizar la columna "tipo_fijacion" en la tabla
 DICC_TIPOS_FIJACION = {
     "anclaje quimico": "Anclaje Químico",
     "autosoportado": "Autosoportado",
@@ -63,6 +69,7 @@ DICC_TIPOS_FIJACION = {
     "tornillo": "Tornillo"
 }
 
+# Diccionario para normalizar la columna "unidad_medida" en la tabla
 DICC_UNIDADES_MEDIDA = {
     "metro": "MT",
     "mt": "MT",
@@ -77,6 +84,7 @@ DICC_UNIDADES_MEDIDA = {
     "unidad": "UN"
 }
 
+# Diccionario para asociar cada columna con datos categóricos a sus diccionarios
 MAPEO_DICCIONARIOS = {
     "categoria" : DICC_CATEGORIAS,
     "marca" : DICC_MARCAS,
@@ -87,8 +95,10 @@ MAPEO_DICCIONARIOS = {
     "unidad_medida" : DICC_UNIDADES_MEDIDA
 }
 
+# Lista con las columnas que tienen que estar obligatoriamente cargadas en la tabla
 CAMPOS_OBLIGATORIOS = ["codigo", "descripcion", "categoria", "marca", "material", "unidad_medida"]
 
+# Diccionario para determinar los campos obligatorios según qué categoría
 OBLIGATORIOS_POR_CATEGORIA = {
     "Accesorios" : CAMPOS_OBLIGATORIOS,
     "Cajas Metálicas" : CAMPOS_OBLIGATORIOS + ["ancho", "alto", "profundidad", "espesor", "grado_ip"],
@@ -97,6 +107,7 @@ OBLIGATORIOS_POR_CATEGORIA = {
     "Tableros Eléctricos" : CAMPOS_OBLIGATORIOS + ["ancho", "alto", "profundidad", "espesor", "grado_ip"]
 }
 
+# Lista con los encabezados de la tabla original
 CAMPOS_CATALOGO = [
     "codigo", 
     "descripcion",
@@ -114,6 +125,7 @@ CAMPOS_CATALOGO = [
     "unidad_medida"
 ]
 
+# Lista de las columnas que tienen que contener datos numéricos
 CAMPOS_NUMERICOS = [
         "ancho",
         "alto",
@@ -122,4 +134,5 @@ CAMPOS_NUMERICOS = [
         "carga_max_kg"
 ]
 
+# Lista de valores registrados para referenciar campos vacios o no necesarios
 NULOS =  {"", "-", "s/d", "n/a"}
