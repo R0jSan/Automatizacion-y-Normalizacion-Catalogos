@@ -55,54 +55,54 @@ def normalizar_codigo(serie: pd.Series):
 
 def normalización(df: pd.DataFrame):
 
-    # Creo copia
-    df_normalizada = df.copy()
+    # Creo copia y guardo la referencia de la fila de origen
+    df_normalizado = df.copy()
+    df_normalizado["fila_origen"] = df_normalizado.index + 2
+
+    # Extraigo las filas eliminadas en la primera comparación de duplicados exactos
+    eliminados_inicial = df_normalizado.duplicated(subset=rg.CAMPOS_CATALOGO, keep="first")
+    df_eliminados_inicial = df_normalizado[eliminados_inicial].copy().reset_index(drop=True)
+    df_eliminados_inicial["motivo_eliminacion"] = "Duplicado exacto en datos originales"
 
     # Elimino duplicados exactos antes de limpiar
-    df_normalizada = df_normalizada.drop_duplicates(keep="first")
+    df_normalizado = df_normalizado.drop_duplicates(subset=rg.CAMPOS_CATALOGO, keep="first", ignore_index=True)
 
     # Limpio el campo de código de la tabla
-    df_normalizada["codigo"] = normalizar_codigo(df_normalizada["codigo"])
+    df_normalizado["codigo"] = normalizar_codigo(df_normalizado["codigo"])
 
-    # Transformo las columnas a tipo numérico
+    # Transformo las columnas que deberían ser datos numéricos a tipo numérico
     for campo_numerico in rg.CAMPOS_NUMERICOS:
-        df_normalizada[campo_numerico] = normalizar_numeros(df_normalizada[campo_numerico])
+        df_normalizado[campo_numerico] = normalizar_numeros(df_normalizado[campo_numerico])
     
     # Elimino espacios de más, quito tildes y paso todo a minúsculas
     # Lo valores vacios o similares los transforma a nan.
     for campo_texto in rg.MAPEO_DICCIONARIOS:
-        df_normalizada[campo_texto] = df_normalizada[campo_texto].apply(normalizar_texto)
+        df_normalizado[campo_texto] = df_normalizado[campo_texto].apply(normalizar_texto)
 
     # Estandarizo las columnas categóricas
     for clave in rg.MAPEO_DICCIONARIOS:
-        df_normalizada[clave] = df_normalizada[clave].replace(rg.MAPEO_DICCIONARIOS[clave])
+        df_normalizado[clave] = df_normalizado[clave].replace(rg.MAPEO_DICCIONARIOS[clave])
 
     # Genero columna auxiliar con la descripción limpia para comparar
-    df_normalizada["descripcion_normalizada"] = df_normalizada["descripcion"].apply(normalizar_texto)
+    df_normalizado["descripcion_normalizada"] = df_normalizado["descripcion"].apply(normalizar_texto)
+
+    # Genero lista de campos para poder comparar los duplicados luego de normalizar los datos
+    campos_comparar = []
+    for col in rg.CAMPOS_CATALOGO:
+        if col == "descripcion":
+            campos_comparar.append("descripcion_normalizada")
+        else:
+            campos_comparar.append(col)
+
+    # Extraigo duplicados posteriores a la normalización
+    eliminados_post = df_normalizado.duplicated(subset=campos_comparar, keep="first")
+    df_eliminados_post = df_normalizado[eliminados_post].copy().reset_index(drop=True).drop(columns=["descripcion_normalizada"])
+    df_eliminados_post["motivo_eliminacion"] = "Duplicados exacto tras normalización"
+
+    # Unifico los dataframe eliminados en uno solo
+    df_eliminados = pd.concat([df_eliminados_inicial, df_eliminados_post], ignore_index=True)
 
     # Elimino duplicados exactos que surgieron luego de normalizar todos los datos
-    df_normalizada = df_normalizada.drop_duplicates(keep="first")
+    df_normalizado = df_normalizado.drop_duplicates(subset=campos_comparar, keep="first", ignore_index=True)
 
-    return df_normalizada
-
-
-# Configuración de pandas
-pd.set_option("display.max_colwidth", None)
-pd.set_option("display.width", None)
-
-df_original = pd.read_excel(
-    "datos/catalogo_metalurgica_sucio.xlsx", 
-    sheet_name="Catalogo_Productos", 
-    dtype={"codigo":str}, 
-    engine="openpyxl", 
-    keep_default_na=False, 
-    na_values=[""]
-)
-
-print(df_original.info())
-
-df_normalizado = normalización(df_original)
-
-print(df_normalizado.info())
-print(df_normalizado["descripcion"].head(5))
-print(df_normalizado["descripcion_normalizada"].head(5))
+    return df_normalizado, df_eliminados
