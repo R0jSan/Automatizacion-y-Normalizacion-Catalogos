@@ -5,7 +5,7 @@ import src.reglas as rg
 
 
 #  Para estandarizar textos
-def normalizar_texto(texto):
+def _normalizar_texto(texto):
     
     # Controlo que el parámetro pasado sea texto
     if not isinstance(texto, str):
@@ -32,7 +32,7 @@ def normalizar_texto(texto):
 
 
 # Para estandarizar campos numéricos
-def normalizar_numeros(serie: pd.Series):
+def _normalizar_numeros(serie: pd.Series):
     serie_limpia = (
         serie.astype("string")
         .str.strip()
@@ -43,7 +43,7 @@ def normalizar_numeros(serie: pd.Series):
 
 
 # Estandarizar códigos
-def normalizar_codigo(serie: pd.Series):
+def _normalizar_codigo(serie: pd.Series):
     serie_limpia = (
         serie.astype("string")
         .str.strip()
@@ -68,23 +68,23 @@ def normalizar(df: pd.DataFrame):
     df_normalizado = df_normalizado.drop_duplicates(subset=rg.CAMPOS_CATALOGO, keep="first", ignore_index=True)
 
     # Limpio el campo de código de la tabla
-    df_normalizado["codigo"] = normalizar_codigo(df_normalizado["codigo"])
+    df_normalizado["codigo"] = _normalizar_codigo(df_normalizado["codigo"])
 
     # Transformo las columnas que deberían ser datos numéricos a tipo numérico
     for campo_numerico in rg.CAMPOS_NUMERICOS:
-        df_normalizado[campo_numerico] = normalizar_numeros(df_normalizado[campo_numerico])
+        df_normalizado[campo_numerico] = _normalizar_numeros(df_normalizado[campo_numerico])
     
     # Elimino espacios de más, quito tildes y paso todo a minúsculas
     # Lo valores vacios o similares los transforma a nan.
     for campo_texto in rg.MAPEO_DICCIONARIOS:
-        df_normalizado[campo_texto] = df_normalizado[campo_texto].apply(normalizar_texto)
+        df_normalizado[campo_texto] = df_normalizado[campo_texto].apply(_normalizar_texto)
 
     # Estandarizo las columnas categóricas
     for clave in rg.MAPEO_DICCIONARIOS:
         df_normalizado[clave] = df_normalizado[clave].replace(rg.MAPEO_DICCIONARIOS[clave])
 
     # Genero columna auxiliar con la descripción limpia para comparar
-    df_normalizado["descripcion_normalizada"] = df_normalizado["descripcion"].apply(normalizar_texto)
+    df_normalizado["descripcion_normalizada"] = df_normalizado["descripcion"].apply(_normalizar_texto)
 
     # Genero lista de campos para poder comparar los duplicados luego de normalizar los datos
     campos_comparar = []
