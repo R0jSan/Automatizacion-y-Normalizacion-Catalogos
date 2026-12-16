@@ -127,11 +127,11 @@ CAMPOS_CATALOGO = [
 
 # Lista de las columnas que tienen que contener datos numéricos
 CAMPOS_NUMERICOS = [
-        "ancho",
-        "alto",
-        "profundidad",
-        "espesor",
-        "carga_max_kg"
+    "ancho",
+    "alto",
+    "profundidad",
+    "espesor",
+    "carga_max_kg"
 ]
 
 # Lista de valores registrados para referenciar campos vacios o no necesarios
