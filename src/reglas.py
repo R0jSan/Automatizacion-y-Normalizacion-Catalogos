@@ -136,3 +136,20 @@ CAMPOS_NUMERICOS = [
 
 # Lista de valores registrados para referenciar campos vacios o no necesarios
 NULOS =  {"", "-", "s/d", "n/a"}
+
+# Los campos que necesariamente tienen que ser iguales para empezar a considerar que son el mismo producto
+# codigo y descripcion no entran porque queremos ver que productos con distinto codigo pueden llegar a representar el mismo
+# los demás campos no los considero porque o son campos opcionales, o pueden estar vacios en sus posibles copias
+# Con esto, al agrupar, garantizo que esos campos son iguales
+COLUMNAS_BLOQUEO = [
+    "categoria",
+    "marca",
+    "ancho",
+    "alto",
+    "profundidad",
+    "material",
+    "espesor",
+]
+
+# El porcentaje mínimo en el que tienen que coincidir dos filas para considerar la posibilidad de que son duplicados
+PORCENTAJE_COINCIDENCIA = 85    
