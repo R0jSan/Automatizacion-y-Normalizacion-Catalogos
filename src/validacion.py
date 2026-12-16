@@ -198,7 +198,7 @@ def _detectar_posibles_duplicados(df: pd.DataFrame):
     return
 
 
-def validar_catalogo(df: pd.DataFrame):
+def validar(df: pd.DataFrame):
     df_validado = df.copy()
 
     # Creo las columnas "estado" y "observacion"
