@@ -131,4 +131,4 @@ def generar_reporte(df_original: pd.DataFrame, df_procesado: pd.DataFrame, df_el
 
     contenido = "\n".join(texto) + "\n"
     ruta_reporte.write_text(contenido, encoding="utf-8")
-    print(f"Reporte generado en {ruta_reporte}")
+    print(f"Reporte generado en: {ruta_reporte}")

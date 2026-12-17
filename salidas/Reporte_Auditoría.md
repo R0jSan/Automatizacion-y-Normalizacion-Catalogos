@@ -1,6 +1,6 @@
 # Reporte de Auditoría y Normalización de catálogo
 
-**Fecha de generación**: 17/12/2026 10:51
+**Fecha de generación**: 17/12/2026 11:22
 
 ## Resumen General
 | Indicador | Cantidad | % sobre total procesado |

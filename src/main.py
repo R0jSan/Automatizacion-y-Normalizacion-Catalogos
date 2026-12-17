@@ -4,6 +4,7 @@ from reporte import generar_reporte
 from normalizacion import normalizar
 from validacion import validar
 from pathlib import Path
+from formato import formatear_hoja_excel
 
 
 def inicio():
@@ -48,6 +49,10 @@ def inicio():
                 sheet_name="Catalogo_Productos_Procesados",
                 index=False
             )
+            formatear_hoja_excel(
+                writer.sheets["Catalogo_Productos_Procesados"],
+                df_validado,
+            )
 
             # Genero la segunda hoja
             df_eliminados.to_excel(
@@ -55,6 +60,11 @@ def inicio():
                 sheet_name="Registros_Eliminados",
                 index=False
             )
+            formatear_hoja_excel(
+                writer.sheets["Registros_Eliminados"],
+                df_eliminados,
+            )
+            print(f"Archivo excel generado correctamente en: {salidas/"catalogo_procesado.xlsx"}")
 
     except PermissionError:
         print(f"El archivo {salidas.name} no se pudo guardar. Cerrar y volver a ejecutar.")
