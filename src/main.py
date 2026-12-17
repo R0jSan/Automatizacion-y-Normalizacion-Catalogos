@@ -9,7 +9,7 @@ def inicio():
     # Armo ruta relativa al directorio raiz y las rutas hacia la carpeta donde están los archivos a leer y la carpeta donde guardo los archivos generados
     directorio_raiz = Path(__file__).resolve().parent.parent
     datos = directorio_raiz/"datos"/"catalogo_metalurgica_sucio.xlsx"
-    salidas = directorio_raiz/"salidas"/"catalogo_procesado.xlsx"
+    salidas = directorio_raiz/"salidas"
 
     try:
         df_original = pd.read_excel(
@@ -24,7 +24,7 @@ def inicio():
         print(f"No se encontró el archivo en {datos}")
         return
     else:
-        print("Archivo cargado exitosamente")
+        print("Archivo cargado correctamente")
 
     # Estandarizo los campos de la tabla y elimino los registros que están exactamente duplicados y los guardo en otra tabla
     df_normalizado, df_eliminados = normalizar(df_original)
@@ -33,11 +33,11 @@ def inicio():
     df_validado = validar(df_normalizado)
 
     # Preparo carpeta
-    salidas.parent.mkdir(parents=True, exist_ok=True)
+    salidas.mkdir(parents=True, exist_ok=True)
 
     try:
         # Genero un archivo con dos hojas, guardando en cada hoja los registros procesados y en la otra los eliminados
-        with pd.ExcelWriter(salidas, engine="openpyxl") as writer:
+        with pd.ExcelWriter(salidas/"catalogo_procesado.xlsx", engine="openpyxl") as writer:
             # Columnas a exportar
             columnas = rg.CAMPOS_CATALOGO + ["estado", "observacion"]
         
@@ -57,8 +57,8 @@ def inicio():
     except PermissionError:
         print(f"El archivo {salidas.name} no se pudo guardar. Cerralo y volvé a ejecutar")
         return
-    print("Proceso finalizado. Archivos creados correctamente")
-    print(df_validado.head(2))
+    else:
+        print("Proceso finalizado. Archivos creados correctamente")
 
 
 if __name__== "__main__":
