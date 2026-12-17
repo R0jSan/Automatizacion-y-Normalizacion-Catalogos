@@ -70,7 +70,7 @@ def _validar_rango_numerico(df: pd.DataFrame):
         # Me fijo que no esté vacio el campo y que el valor que tenga sea menor o igual a cero
         filtro = df[campo].notna() & (df[campo] <= 0)
         
-        _registrar_observaciones(df, filtro, f"Valor numérico inválido en {campo}")
+        _registrar_observaciones(df, filtro, f"Valor fuera de rango en {campo}")
     
     return
 
