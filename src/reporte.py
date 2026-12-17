@@ -67,7 +67,7 @@ def generar_reporte(df_original: pd.DataFrame, df_procesado: pd.DataFrame, df_el
         "## Resumen General",
         "| Indicador | Cantidad | % sobre total procesado |",
         "| :--- | :--- | :--- |",
-        f"| Registros leidos | {total_registros_originales} | - |",
+        f"| Registros leídos | {total_registros_originales} | - |",
         f"| Duplicados exactos eliminados | {total_registros_eliminados} | - |",
         f"| Registros procesados | {total_registros_procesados} | - |",
         f"| Registros válidos | {validos} | {porcentaje_validos} |",

@@ -1,11 +1,11 @@
 # Reporte de Auditoría y Normalización de catálogo
 
-**Fecha de generación**: 17/12/2026 11:22
+**Fecha de generación**: 17/12/2026 11:42
 
 ## Resumen General
 | Indicador | Cantidad | % sobre total procesado |
 | :--- | :--- | :--- |
-| Registros leidos | 5500 | - |
+| Registros leídos | 5500 | - |
 | Duplicados exactos eliminados | 120 | - |
 | Registros procesados | 5380 | - |
 | Registros válidos | 3793 | 70.5 |
