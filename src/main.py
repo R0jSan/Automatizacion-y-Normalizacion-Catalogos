@@ -1,5 +1,6 @@
 import pandas as pd
 import reglas as rg
+from reporte import generar_reporte
 from normalizacion import normalizar
 from validacion import validar
 from pathlib import Path
@@ -54,11 +55,13 @@ def inicio():
                 sheet_name="Registros_Eliminados",
                 index=False
             )
+
     except PermissionError:
-        print(f"El archivo {salidas.name} no se pudo guardar. Cerralo y volvé a ejecutar")
+        print(f"El archivo {salidas.name} no se pudo guardar. Cerrar y volver a ejecutar.")
         return
-    else:
-        print("Proceso finalizado. Archivos creados correctamente")
+
+    generar_reporte(df_original, df_validado, df_eliminados, ruta_reporte=salidas/"Reporte_Auditoría.md")
+    print("Proceso finalizado. Archivos creados correctamente")
 
 
 if __name__== "__main__":
