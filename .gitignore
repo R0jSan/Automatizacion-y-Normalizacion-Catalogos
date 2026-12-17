@@ -237,3 +237,6 @@ desktop.ini
 # Salidas generadas por el pipeline
 salidas/*.xlsx
 salidas/.~lock*
+
+# Pruebas
+pruebas/
